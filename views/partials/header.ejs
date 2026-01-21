@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barça Official Store</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESMİ RENK PALETİ (OFFICIAL PALETTE) --- */
+        :root {
+            --barca-dark-blue: #154284;  /* Asil Mavi (Noble Blue) */
+            --barca-garnet: #cd122d;     /* Lal Rengi (Deep Garnet) */
+            --barca-yellow: #fdc52c;     /* Altın Sarısı (Amarillo) */
+            --bg-color: #ffffff;         /* Temiz Beyaz Arkaplan */
+            --text-dark: #111111;        /* Koyu Metin */
+        }
+
+        /* Genel Sayfa Ayarları */
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Montserrat', sans-serif; /* Modern Font */
+            color: var(--text-dark);
+        }
+
+        /* --- NAVBAR (ÜST MENÜ) --- */
+        .navbar {
+            background-color: var(--barca-dark-blue) !important; /* Düz Koyu Mavi */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid var(--barca-garnet); /* Altına İnce Kırmızı Çizgi */
+        }
+
+        .navbar-brand {
+            font-weight: 800; /* Kalın Logo Yazısı */
+            color: var(--barca-yellow) !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-left: 10px;
+        }
+        
+        .nav-link:hover {
+            color: var(--barca-yellow) !important;
+        }
+
+        /* --- BUTONLAR (SATIN ALMA İŞLEMLERİ) --- */
+        /* Ana Buton (Sepete Ekle) - Kırmızı Olsun */
+        .btn-primary {
+            background-color: var(--barca-garnet);
+            border: none;
+            border-radius: 0; /* Köşeli, ciddi tasarım */
+            padding: 10px 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background-color: #a00e23; /* Daha koyu kırmızı */
+        }
+
+        /* İkincil Butonlar (Hakkımızda vb.) - Lacivert */
+        .btn-outline-secondary, .btn-secondary {
+            color: var(--barca-dark-blue);
+            border-color: var(--barca-dark-blue);
+            border-radius: 0;
+            font-weight: 600;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--barca-dark-blue);
+            color: white;
+        }
+
+        /* --- KART TASARIMI (ÜRÜNLER) --- */
+        .card {
+            border: 1px solid #eee; /* Çok hafif çerçeve */
+            border-radius: 0; /* Köşeli modern tasarım */
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Hafif gölge */
+        }
+
+        .card-title {
+            color: var(--barca-dark-blue);
+            font-weight: 700;
+        }
+        
+        /* Fiyat Rengi */
+        .text-danger {
+            color: var(--barca-garnet) !important;
+        }
+
+        /* --- FOOTER (ALT BÖLÜM) --- */
+        footer {
+            background-color: #111; /* Siyah'a yakın koyu gri */
+            color: white;
+            border-top: none;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">

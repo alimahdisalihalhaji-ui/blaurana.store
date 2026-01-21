@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 12px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">Giriş Yap</h2>
+            <p class="text-muted">Hoş geldiniz, lütfen giriş yapın.</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-danger text-center" role="alert">
+                <i class="bi bi-exclamation-circle-fill"></i> <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label fw-bold">Kullanıcı Adı</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Örn: admin veya uye" required autofocus>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label fw-bold">Şifre</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="******" required>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary py-2 fw-bold">
+                    <i class="bi bi-box-arrow-in-right"></i> Giriş Yap
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center border-top pt-3">
+            <p class="text-muted mb-1">Hesabınız yok mu?</p>
+            <a href="/register" class="btn btn-outline-success btn-sm w-50">Hesap Oluştur</a>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Profilim</h4>
+                </div>
+                <div class="card-body">
+                    
+                    <% if (isAdmin) { %>
+                        <div class="alert alert-info">Yönetici hesabı ile giriş yaptınız. Bilgiler düzenlenemez.</div>
+                    <% } else { %>
+                        
+                        <form action="/profile/update" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Ad Soyad</label>
+                                <input type="text" name="ad" value="<%= user.ad %>" class="form-control">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Kullanıcı Adı (Değiştirilemez)</label>
+                                <input type="text" value="<%= user.username %>" class="form-control" disabled>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">E-posta</label>
+                                <input type="email" name="email" value="<%= user.email %>" class="form-control">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Şifre</label>
+                                <input type="text" name="password" value="<%= user.password %>" class="form-control">
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Bilgileri Güncelle</button>
+                            </div>
+                        </form>
+
+                        <hr class="my-4">
+
+                        <div class="text-center">
+                            <h5 class="text-danger">Tehlikeli Bölge</h5>
+                            <p class="text-muted small">Hesabınızı silerseniz geri alamazsınız.</p>
+                            <form action="/profile/delete" method="POST" onsubmit="return confirm('Hesabınızı silmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-outline-danger">Hesabımı Sil</button>
+                            </form>
+                        </div>
+
+                    <% } %>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

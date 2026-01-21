@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">Ürünü Düzenle</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/edit/<%= urun.id %>" method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ürün Adı</label>
+                            <input type="text" name="ad" value="<%= urun.ad %>" class="form-control" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Fiyat (TL)</label>
+                            <input type="number" name="fiyat" value="<%= urun.fiyat %>" class="form-control" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Yeni Resim (Opsiyonel)</label>
+                            <input type="file" name="resimDosyasi" class="form-control" accept="image/*">
+                            <div class="form-text text-muted">Değiştirmek istemiyorsanız boş bırakın.</div>
+                        </div>
+
+                        <div class="mb-3 text-center">
+                            <p class="text-muted small mb-1">Mevcut Resim:</p>
+                            <img src="<%= urun.resim %>" height="100" class="rounded border">
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning">Güncelle</button>
+                            <a href="/admin" class="btn btn-light border">İptal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

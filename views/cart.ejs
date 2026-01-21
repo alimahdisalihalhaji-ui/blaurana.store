@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <div class="d-flex align-items-center mb-4">
+        <i class="bi bi-cart3 fs-2 me-3 text-primary"></i>
+        <h2 class="fw-bold m-0">Alışveriş Sepetim</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <% if (cart && cart.length > 0) { %>
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th scope="col" class="ps-4">Ürün</th>
+                                    <th scope="col">Fiyat</th>
+                                    <th scope="col" class="text-end pe-4">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% cart.forEach((item, index) => { %>
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                <img src="<%= item.resim %>" alt="<%= item.ad %>" class="rounded border" style="width: 60px; height: 60px; object-fit: cover;">
+                                                <div class="ms-3">
+                                                    <h6 class="mb-0 fw-bold"><%= item.ad %></h6>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="fw-bold text-success"><%= item.fiyat %> TL</td>
+                                        <td class="text-end pe-4">
+                                            <a href="/cart/delete/<%= index %>" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i> Sil
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="alert alert-warning text-center p-5 shadow-sm" role="alert">
+                    <i class="bi bi-cart-x fs-1 d-block mb-3"></i>
+                    <h4>Sepetiniz Boş!</h4>
+                    <p>Henüz sepetinize ürün eklemediniz.</p>
+                    <a href="/" class="btn btn-primary mt-3">Alışverişe Başla</a>
+                </div>
+            <% } %>
+        </div>
+
+        <div class="col-lg-4 mt-4 mt-lg-0">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold">Sipariş Özeti</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Ara Toplam</span>
+                        <span class="fw-bold"><%= toplam %> TL</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Kargo</span>
+                        <span class="text-success fw-bold">Bedava</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fs-5 fw-bold">Genel Toplam</span>
+                        <span class="fs-5 fw-bold text-primary"><%= toplam %> TL</span>
+                    </div>
+                    
+                    <% if (cart && cart.length > 0) { %>
+                        <button class="btn btn-success w-100 py-2 fw-bold fs-5 shadow-sm">
+                            Siparişi Tamamla <a href="/cart/checkout" class="btn btn-success w-100 py-2 fw-bold fs-5 shadow-sm">
+     <i class="bi bi-check-lg ms-2"></i>
+</a>
+                    <% } else { %>
+                        <button class="btn btn-secondary w-100 py-2" disabled>Sepet Boş</button>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

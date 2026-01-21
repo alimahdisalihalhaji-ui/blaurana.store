@@ -1,0 +1,121 @@
+/* --- BLAUGRANA THEME & MODERN UI --- */
+
+:root {
+    --blaugrana-blue: #004D98; /* Official Barca Blue */
+    --blaugrana-red: #A50044;  /* Official Barca Red */
+    --blaugrana-gold: #EDBB00; /* Accent Gold */
+    --bg-light: #f6f8fa;       /* GitHub Light Gray */
+    --text-dark: #24292f;      /* GitHub Dark Text */
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-dark);
+}
+
+/* --- NAVBAR (Gradient Effect) --- */
+.navbar {
+    background: linear-gradient(135deg, var(--blaugrana-blue) 0%, var(--blaugrana-red) 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--blaugrana-gold) !important;
+    transform: translateY(-2px);
+}
+
+/* --- CARDS (Product & Profile) --- */
+.card {
+    border: 1px solid rgba(0, 0, 0, 0.08); /* Subtle border */
+    border-radius: 12px; /* Modern rounded corners */
+    background: #ffffff;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Lift up effect */
+    box-shadow: 0 12px 24px rgba(0, 77, 152, 0.15); /* Blue glow shadow */
+    border-color: var(--blaugrana-blue);
+}
+
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid var(--blaugrana-red);
+    font-weight: 700;
+    color: var(--blaugrana-blue);
+}
+
+/* --- BUTTONS (Custom Colors) --- */
+.btn-primary {
+    background-color: var(--blaugrana-blue);
+    border-color: var(--blaugrana-blue);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 10px 20px;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #003a75;
+    border-color: #003a75;
+    box-shadow: 0 4px 12px rgba(0, 77, 152, 0.3);
+}
+
+.btn-success {
+    background-color: #2ea44f; /* GitHub Green */
+    border-color: rgba(27, 31, 35, 0.15);
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background-color: var(--blaugrana-red);
+    border-color: var(--blaugrana-red);
+}
+
+.btn-secondary:hover {
+    background-color: #820036;
+    border-color: #820036;
+}
+
+.btn-outline-secondary {
+    color: var(--blaugrana-blue);
+    border-color: var(--blaugrana-blue);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--blaugrana-blue);
+    color: #fff;
+}
+
+/* --- FORMS (Inputs) --- */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #d0d7de;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: var(--blaugrana-blue);
+    box-shadow: 0 0 0 3px rgba(0, 77, 152, 0.2);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e1e4e8;
+    margin-top: auto;
+}
