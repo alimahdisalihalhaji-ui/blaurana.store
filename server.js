@@ -10,7 +10,7 @@ const sqlite3 = require('sqlite3').verbose();
 console.log("--- 2. Moduller Yuklendi (Modules Loaded) ---");
 
 const app = express();
-const PORT = 3001; // Port 3001
+const PORT = process.env.PORT || 3001; // Port 3001
 
 // --- AYARLAR (SETTINGS) ---
 app.set('view engine', 'ejs');
@@ -115,18 +115,31 @@ app.get('/cart/checkout', loginRequired, (req, res) => {
 // LOGIN / REGISTER
 app.get('/login', (req, res) => res.render('login', { error: null }));
 
+// --- LOGIN (Giriş Yap) ---
 app.post('/login', (req, res) => {
     const { username, password } = req.body;
+
+    // 1. Check if Admin
     if (username === 'admin' && password === '123') {
-        req.session.isLoggedIn = true; req.session.isAdmin = true; req.session.user = { ad: 'Admin', username: 'admin' };
+        req.session.isLoggedIn = true; 
+        req.session.isAdmin = true; 
+        req.session.user = { ad: 'Admin', username: 'admin' };
         return res.redirect('/admin');
     }
+
+    // 2. Check if Normal User
     db.get("SELECT * FROM kullanicilar WHERE username = ? AND password = ?", [username, password], (err, row) => {
         if (row) {
-            req.session.isLoggedIn = true; req.session.isAdmin = false; req.session.user = row;
-            return res.redirect('/profile');
+            req.session.isLoggedIn = true; 
+            req.session.isAdmin = false; 
+            req.session.user = row;
+            
+            // ✅ CHANGE IS HERE: Redirect to Home ('/') instead of Profile
+            return res.redirect('/'); 
         }
-        res.render('login', { error: "Hatali giris!" });
+        
+        // Login Failed
+        res.render('login', { error: "Hatali giris! (Invalid Credentials)" });
     });
 });
 
@@ -219,6 +232,52 @@ app.post('/sepet/ekle', (req, res) => {
 });
 // --- SERVER START ---
 console.log("--- 5. Server Baslatiliyor (Starting Server)... ---");
+// --- 1. GÜNCELLEME (UPDATE) - Mesajlı ---
+app.post('/profile/update', (req, res) => {
+    if (!req.session.user) return res.redirect('/login');
+
+    const { ad, email, password } = req.body;
+    const userId = req.session.user.id;
+
+    db.run("UPDATE kullanicilar SET ad = ?, email = ?, password = ? WHERE id = ?", 
+    [ad, email, password, userId], (err) => {
+        if (err) return res.send("<script>alert('Hata!'); history.back();</script>");
+
+        // Session güncelle
+        req.session.user.ad = ad;
+        req.session.user.email = email;
+        req.session.user.password = password;
+
+      
+        res.send(`
+            <script>
+                alert('Bilgileriniz başarıyla güncellendi! (Updated Successfully)');
+                window.location.href = '/profile';
+            </script>
+        `);
+    });
+});
+
+// --- 2. SİLME (DELETE) - Mesajlı ---
+app.post('/profile/delete', (req, res) => {
+    if (!req.session.user) return res.redirect('/login');
+
+    const userId = req.session.user.id;
+
+    db.run("DELETE FROM kullanicilar WHERE id = ?", [userId], (err) => {
+        if (err) return res.send("<script>alert('Hata!'); history.back();</script>");
+
+        req.session.destroy(() => {
+            
+            res.send(`
+                <script>
+                    alert('Hesabınız silindi. Güle güle! (Account Deleted)');
+                    window.location.href = '/';
+                </script>
+            `);
+        });
+    });
+});
 
 app.listen(PORT, (err) => {
     if (err) {
@@ -229,4 +288,4 @@ app.listen(PORT, (err) => {
         console.log(`🌍  GIRIS LINKI:  http://localhost:${PORT}`);
         console.log(`==================================================\n`);
     }
-});
+});      
